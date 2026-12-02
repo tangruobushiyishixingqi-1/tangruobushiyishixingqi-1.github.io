@@ -7,7 +7,7 @@ export default {
     artist: "遗憾",
     src: "https://music.163.com/song/media/outer/url?id=2108494651.mp3",
     sourceUrl: "https://music.163.com/song?id=2108494651",
-    volume: 0.2
+    volume: 0.55
   },
   articles: [
         {

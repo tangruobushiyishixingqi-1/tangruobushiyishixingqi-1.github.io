@@ -22,6 +22,17 @@ body {
   isolation: isolate;
 }
 
+.curtain-overlay {
+  position: absolute;
+  inset: -8% auto auto 0;
+  width: 50%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 55%, transparent 100%);
+}
+
 .background {
   position: absolute;
   inset: 0;
@@ -81,8 +92,8 @@ body {
   font-size: 32px;
   font-weight: 700;
   fill: #fff4d1;
-  stroke: #262a20;
-  stroke-width: 1.5;
+  stroke: #000000;
+  stroke-width: 5;
   stroke-linejoin: round;
   paint-order: stroke fill;
   pointer-events: none;
@@ -93,7 +104,7 @@ body {
   stroke-width: 2;
 }
 
-.piano-key-region:focus-visible {
+.piano-key-region:focus {
   outline: none;
 }
 
@@ -238,7 +249,7 @@ body {
   display: grid;
   flex: 0 0 auto;
   align-items: center;
-  transform: scale(var(--text-scale, 1));
+  transform: translateY(-3vh) scale(var(--text-scale, 1));
   transform-origin: center;
 }
 
@@ -256,6 +267,7 @@ body {
   font-family: "Arial Black", Arial, sans-serif;
   font-weight: 900;
   line-height: 1.05;
+  paint-order: stroke fill;
 }
 
 .identity {

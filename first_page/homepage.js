@@ -2,9 +2,10 @@ import config from "./homepage.config.js";
 import { pianoKeys } from "./piano-keys.js";
 import { createPianoAudio } from "./piano-audio.js?v=disc-mute-1";
 import { pianoScore, compileScore } from "./piano-score.js";
+import { createCurtainOverlay } from "./curtain.js";
 
 function createScorePlayback(audio, entries, signal) {
-  const score = compileScore(pianoScore);
+  const score = compileScore({ ...pianoScore, tempo: pianoScore.tempo * 0.8 });
   const toggle = document.querySelector("#piano-playback-toggle");
   const status = document.querySelector("#piano-playback-status");
   const byMidi = new Map(entries.map(entry => [entry.key.midi, entry]));
@@ -140,6 +141,7 @@ function createScorePlayback(audio, entries, signal) {
 
 function renderPianoKeys(piano, keys) {
   const audio = createPianoAudio();
+  const bgmAudio = createPianoAudio({ volume: 0.32 }); // BGM 音量
   const events = new AbortController();
   const inputs = new Map();
   const soundingKeys = new Map();
@@ -152,7 +154,7 @@ function renderPianoKeys(piano, keys) {
   labels.replaceChildren();
 
   const entries = keys.map((key, index) => {
-    const color = `hsl(${(index * 137.508) % 360} 78% 46%)`;
+    const color = key.type === "white" ? "#ffffff" : "#000000";
     const region = document.createElementNS(namespace, "g");
     region.setAttribute("class", `piano-key-region piano-key-${key.type}`);
     region.setAttribute("data-key-id", key.id);
@@ -210,7 +212,6 @@ function renderPianoKeys(piano, keys) {
     region.addEventListener("pointerdown", (event) => {
       if (event.button !== 0) return;
       event.preventDefault();
-      region.focus({ preventScroll: true });
       region.setPointerCapture(event.pointerId);
       startInput(`pointer:${event.pointerId}`, entry);
     }, { signal: events.signal });
@@ -232,7 +233,7 @@ function renderPianoKeys(piano, keys) {
   map.replaceChildren(leaders, regions);
   map.setAttribute("role", "group");
   map.setAttribute("aria-label", `可演奏钢琴：${keys.filter(key => key.type === "white").length} 个白键，${keys.filter(key => key.type === "black").length} 个黑键；W 为白键，B 为黑键，按住发声、松开衰减`);
-  const scorePlayback = createScorePlayback(audio, entries, events.signal);
+  const scorePlayback = createScorePlayback(bgmAudio, entries, events.signal);
 
   function startInput(input, entry) {
     if (inputs.has(input)) return;
@@ -270,6 +271,7 @@ function renderPianoKeys(piano, keys) {
     scorePlayback.stop();
     for (const input of [...inputs.keys()]) endInput(input);
     audio.stopAll();
+    bgmAudio.stopAll();
   }
 
   for (const type of ["pointerup", "pointercancel"]) {
@@ -325,6 +327,7 @@ function renderPianoKeys(piano, keys) {
       events.abort();
       stopAllInputs();
       void audio.dispose();
+      void bgmAudio.dispose();
     }
   };
 }
@@ -363,6 +366,8 @@ export function renderHomepage(settings) {
   document.title = `${settings.name.text} · 个人主页`;
   root.setAttribute("aria-label", `${settings.name.text} 的个人主页`);
   renderText(name, settings.name);
+  name.style.opacity = String(settings.name.opacity ?? 1);
+  name.style.webkitTextStroke = `${settings.name.strokeWidth}px ${settings.name.strokeColor}`;
   renderText(identity, settings.identity);
   identity.style.webkitTextStroke = `${settings.identity.strokeWidth}px ${settings.identity.strokeColor}`;
 
@@ -393,6 +398,7 @@ export function renderHomepage(settings) {
     height: `calc(100% - ${top} - ${bottom})`
   });
   const pianoControls = renderPianoKeys(piano, pianoKeys);
+  const curtain = createCurtainOverlay(root);
 
   function layout() {
     pianoControls.layout();
@@ -452,6 +458,7 @@ export function renderHomepage(settings) {
     observer.disconnect();
     background.removeEventListener("load", layout);
     pianoControls.dispose();
+    curtain.dispose();
   };
 }
 

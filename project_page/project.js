@@ -130,6 +130,60 @@ function createCollapseSprites(palette) {
   return sprites;
 }
 
+function createCollapseAudio() {
+  const sound = config.explosionSound;
+  if (typeof sound?.src !== "string" || !sound.src.trim()) return null;
+  try {
+    const audio = new Audio();
+    const volume = Number(sound.volume ?? 1);
+    audio.preload = "auto";
+    audio.volume = Number.isFinite(volume) ? clamp(volume) : 1;
+    audio.src = sound.src;
+    return audio;
+  } catch {
+    return null;
+  }
+}
+
+const collapseAudio = createCollapseAudio();
+let collapseAudioContext = null;
+
+function resumeCollapseAudioGain() {
+  const volume = Number(config.explosionSound?.volume ?? 1);
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!collapseAudio || !AudioContext || !Number.isFinite(volume) || volume <= 1) return;
+  try {
+    // 在点击触发时创建，并复用增益节点，突破原生音量 1 的上限。
+    if (!collapseAudioContext) {
+      const context = new AudioContext();
+      const gain = context.createGain();
+      gain.gain.value = volume;
+      gain.connect(context.destination);
+      context.createMediaElementSource(collapseAudio).connect(gain);
+      collapseAudioContext = context;
+    }
+    if (collapseAudioContext.state === "suspended") {
+      collapseAudioContext.resume()?.catch(() => {});
+    }
+  } catch {
+    // 不支持增益时仍尝试原生音频播放。
+  }
+}
+
+function setCollapseSoundPlaying(playing) {
+  if (!collapseAudio) return;
+  try {
+    if (!playing) collapseAudio.pause();
+    collapseAudio.currentTime = 0;
+    if (playing) {
+      resumeCollapseAudioGain();
+      collapseAudio.play()?.catch(() => {});
+    }
+  } catch {
+    // 音效加载或播放失败不影响动画与详情跳转。
+  }
+}
+
 // 原生 Canvas 绘制聚光、冲击环和具有景深的星云粒子，不依赖视频或外部库。
 function playFullscreenCollapse(current) {
   const context = collapseCanvas.getContext("2d");
@@ -188,6 +242,7 @@ function playFullscreenCollapse(current) {
       finished = true;
       cancelAnimationFrame(frame);
       listeners.abort();
+      setCollapseSoundPlaying(false);
       current.cancel = null;
       resolve(completed);
     };
@@ -212,6 +267,7 @@ function playFullscreenCollapse(current) {
       resize();
       window.addEventListener("resize", resize, { signal: listeners.signal });
       const started = performance.now();
+      if (!reducedMotion) setCollapseSoundPlaying(true);
       const render = now => {
         if (finished) return;
         try {
@@ -489,3 +545,32 @@ dialog.addEventListener("click", event => {
     dialog.close();
   }
 });
+
+function openProjectFromReturn() {
+  if (dialog.open) return;
+  const projectId = window.location.hash.slice(1);
+  let index = visibleProjects.findIndex(project => project.id === projectId);
+  if (!projectId && document.referrer) {
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.origin === window.location.origin) {
+        index = visibleProjects.findIndex(project => {
+          const entries = Array.isArray(project.links) ? project.links : [{ url: project.url }];
+          return entries.some(entry => {
+            const url = getProjectUrl(entry.url);
+            if (!url) return false;
+            const target = new URL(url);
+            return target.origin === referrer.origin && target.pathname === referrer.pathname;
+          });
+        });
+      }
+    } catch {
+      // 无法解析来源时，保持项目列表页。
+    }
+  }
+  if (index >= 0) showProject(visibleProjects[index], index);
+}
+
+window.addEventListener("hashchange", openProjectFromReturn);
+window.addEventListener("pageshow", openProjectFromReturn);
+openProjectFromReturn();

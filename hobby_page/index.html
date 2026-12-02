@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="WDQL 的爱好页" />
     <title>爱好 · WDQL</title>
+    <script type="module" src="/mouse/butterfly.js"></script>
     <style>
       :root {
         color-scheme: dark;
@@ -133,7 +134,7 @@
       }
 
       .ocean-ripples-image {
-        opacity: 0.32;
+        opacity: 0.12;
         filter: url("#ocean-ripple") brightness(1.06);
         transform-origin: 53% 48%;
         animation: ocean-ripple-drift 8s ease-in-out infinite;
@@ -216,11 +217,11 @@
       @keyframes ocean-ripple-drift {
         0%, 100% {
           transform: rotate(-0.6deg) scale(1.005);
-          opacity: 0.32;
+          opacity: 0.12;
         }
         50% {
           transform: rotate(0.6deg) scale(1.02);
-          opacity: 0.56;
+          opacity: 0.20;
         }
       }
 
@@ -291,12 +292,12 @@
       <section class="ocean" aria-label="蓝色深海">
         <img
           class="ocean-photo"
-          src="/hobby_page/ocean-no-fish.png"
+          src="/hobby_page/ocean-no-fish-hd.png"
           alt="从深海仰望蓝色圆形水面"
           fetchpriority="high"
         />
         <div class="ocean-ripples" aria-hidden="true">
-          <img class="ocean-photo ocean-ripples-image" src="/hobby_page/ocean-no-fish.png" alt="" />
+          <img class="ocean-photo ocean-ripples-image" src="/hobby_page/ocean-no-fish-hd.png" alt="" />
         </div>
         <svg class="hobby-orbit" viewBox="0 0 1206 905" aria-hidden="true" focusable="false">
           <!-- 从顶部黄线顺时针经过右侧、底部与左侧，止于左上黄线；不显示辅助线。 -->
