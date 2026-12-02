@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="WDQL 的写作与文章" />
+    <meta name="theme-color" content="#03182a" />
+    <title>写作 · WDQL</title>
+    <link rel="preload" as="image" href="/主页素材/writing-ocean.png" />
+    <link rel="stylesheet" href="/hobby_page/writing/writing.css" />
+    <script type="module" src="/hobby_page/writing/writing.js"></script>
+  </head>
+  <body>
+    <main class="writing-layout">
+      <aside class="writing-sidebar">
+        <a class="back-link" href="/hobby">返回爱好页</a>
+        <header class="sidebar-heading">
+          <p>写作</p>
+          <h1>目录</h1>
+        </header>
+        <nav class="article-nav" id="article-nav" aria-label="文章目录"></nav>
+        <section class="music-player" aria-label="背景音乐" hidden>
+          <button class="music-toggle" type="button" aria-label="播放背景音乐" aria-pressed="false" aria-describedby="music-track">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="music-play" d="M8 5v14l11-7Z" fill="currentColor" />
+              <path class="music-pause" d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3" />
+            </svg>
+          </button>
+          <div class="music-copy">
+            <a class="music-track" id="music-track" target="_blank" rel="noopener noreferrer"></a>
+            <p class="music-status" aria-live="polite"></p>
+          </div>
+        </section>
+      </aside>
+      <section class="article-reader" id="article-reader" aria-label="文章正文"></section>
+    </main>
+    <audio id="background-music" loop preload="none" hidden></audio>
+    <noscript>请启用 JavaScript 以查看文章目录和正文。</noscript>
+  </body>
+</html>

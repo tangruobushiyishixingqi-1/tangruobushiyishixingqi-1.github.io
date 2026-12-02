@@ -1,0 +1,244 @@
+:root {
+  color-scheme: dark;
+  --sidebar-width: clamp(260px, 28vw, 400px);
+  --heading: #f4e9d7;
+  --text: #d1dce4;
+  --muted: #a7b9c9;
+  --gold: #edc98c;
+  --line: #edc98c2e;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background: #03182a;
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: #03182a;
+  background-image:
+    linear-gradient(90deg, #000a141a 0%, #000a141f 28%, #000d1b47 43%, #000d1b66 100%),
+    url("/主页素材/writing-ocean.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+
+.writing-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.writing-sidebar {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  padding: clamp(28px, 4.4vw, 64px) clamp(24px, 3.2vw, 46px);
+  border-right: 1px solid var(--line);
+  background: #010c1761;
+  scrollbar-width: thin;
+  scrollbar-color: #b28b575e transparent;
+}
+
+.back-link {
+  align-self: flex-start;
+  flex-shrink: 0;
+  display: inline-block;
+  color: #f1ddbe;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-decoration: none;
+  text-underline-offset: 0.35em;
+}
+
+.back-link:hover { color: #fff2d8; text-decoration: underline; }
+.sidebar-heading { flex-shrink: 0; margin: clamp(40px, 8vh, 80px) 0 28px; }
+.sidebar-heading p { margin: 0 0 10px; color: #f0d3a3; font-size: 0.875rem; letter-spacing: 0.15em; }
+
+.sidebar-heading h1 {
+  margin: 0;
+  color: #fff0d5;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+}
+
+.article-nav {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  align-content: start;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b28b575e transparent;
+}
+
+.music-player {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.music-player[hidden] { display: none; }
+
+.music-toggle {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #edc98c80;
+  border-radius: 50%;
+  background: #03182a66;
+  color: #f4dfba;
+  cursor: pointer;
+}
+
+.music-toggle:hover { background: #edc98c26; }
+.music-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.music-toggle svg { width: 20px; height: 20px; }
+.music-toggle .music-pause, .music-toggle.is-playing .music-play { display: none; }
+.music-toggle.is-playing .music-pause { display: block; }
+.music-copy { min-width: 0; }
+
+.music-track {
+  display: block;
+  overflow: hidden;
+  color: #f4dfba;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.music-track:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.music-status { margin: 4px 0 0; color: #e1cfb7; font-size: 0.875rem; line-height: 1.6; }
+
+.article-link {
+  display: grid;
+  gap: 8px;
+  padding: 19px 12px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--line);
+  color: #e3d6c5;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.article-link:hover { background: #ffe0a80c; color: #fff0d5; }
+.article-link.is-active { border-left-color: var(--gold); background: #ffe0a814; color: #fff0d5; }
+
+.article-link strong {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.article-link small {
+  color: #e1cfb7;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.article-reader {
+  min-width: 0;
+  padding: clamp(44px, 6vw, 96px) clamp(32px, 6vw, 96px) 112px;
+}
+
+.article-content { max-width: 46rem; margin: 0 auto; }
+.article-heading { padding-bottom: 30px; border-bottom: 1px solid #b9d4e22e; }
+
+.article-heading h2 {
+  margin: 0;
+  color: var(--heading);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: clamp(2.25rem, 3.8vw, 3.75rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
+}
+
+.article-summary { margin-top: 20px; color: var(--muted); font-size: 1rem; line-height: 1.95; }
+.article-summary p { margin: 0; }
+.article-body { margin-top: 44px; }
+
+.article-body p {
+  margin: 0 0 1.25em;
+  color: var(--text);
+  font-family: "Songti SC", "STSong", serif;
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  letter-spacing: 0.035em;
+  line-height: 2.1;
+  overflow-wrap: anywhere;
+}
+
+.article-body h3 {
+  margin: 2.8em 0 1.25em;
+  color: #e4edf3;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+}
+
+.article-body h3:first-child { margin-top: 0; }
+.empty-state { max-width: 46rem; margin: 0 auto; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+
+@media (max-width: 800px) {
+  body { background-position: left center; }
+  .writing-layout { display: block; }
+
+  .writing-sidebar {
+    display: block;
+    position: relative;
+    height: auto;
+    overflow: visible;
+    padding: 28px 24px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    background: #010c177a;
+  }
+
+  .sidebar-heading { margin: 28px 0 20px; }
+  .sidebar-heading h1 { font-size: 1.75rem; }
+  .article-nav { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scrollbar-width: thin; }
+  .music-player { margin-top: 18px; padding-top: 16px; }
+  .article-link { flex: 0 0 230px; align-content: start; padding: 12px; }
+  .article-reader { padding: 40px 24px 72px; background: #03182aeb; }
+  .article-heading h2 { font-size: clamp(2rem, 8vw, 3rem); }
+  .article-body { margin-top: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .article-link { transition: none; }
+}

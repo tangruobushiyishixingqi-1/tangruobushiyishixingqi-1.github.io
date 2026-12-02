@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="WDQL 的项目星系">
+    <meta name="theme-color" content="#101615">
+    <title>项目 · WDQL</title>
+    <link rel="stylesheet" href="/project_page/project.css">
+    <script type="module" src="/project_page/project.js"></script>
+  </head>
+  <body>
+    <main class="project-universe" aria-labelledby="page-title">
+      <div class="space-background" aria-hidden="true">
+        <svg class="light-bands" viewBox="0 0 1672 941" focusable="false">
+          <defs>
+            <mask id="ribbon-texture" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941" style="mask-type: luminance">
+              <image href="/project_page/assets/space-background.png" width="1672" height="941" preserveAspectRatio="none" />
+            </mask>
+            <filter id="ribbon-soften" x="-20%" y="-40%" width="140%" height="180%" color-interpolation-filters="sRGB">
+              <feGaussianBlur stdDeviation="4" />
+            </filter>
+            <path id="ribbon-outer" pathLength="1000" d="M 1750 -35 C 1400 85 300 245 95 425 C -155 646 313 813 1775 862" />
+            <path id="ribbon-blue" pathLength="1000" d="M 1730 107 C 1400 68 720 174 300 350 C -120 545 120 747 1710 792" />
+            <path id="ribbon-inner" pathLength="1000" d="M 1715 318 C 1480 292 807 360 842 473 C 877 592 1428 579 1720 588" />
+            <path id="ribbon-core" pathLength="1000" d="M 1730 353 C 1490 326 1018 371 1044 464 C 1081 557 1440 553 1720 565" />
+            <path id="ribbon-lower" pathLength="1000" d="M -80 630 C 260 760 940 809 1760 943" />
+          </defs>
+          <g mask="url(#ribbon-texture)">
+          <g class="ribbon ribbon-gold">
+            <use class="ribbon-glow" href="#ribbon-outer" />
+            <use class="ribbon-thread" href="#ribbon-outer" />
+          </g>
+          <g class="ribbon ribbon-teal">
+            <use class="ribbon-glow" href="#ribbon-blue" />
+            <use class="ribbon-thread" href="#ribbon-blue" />
+          </g>
+          <g class="ribbon ribbon-inner">
+            <use class="ribbon-glow" href="#ribbon-inner" />
+            <use class="ribbon-thread" href="#ribbon-inner" />
+          </g>
+          <g class="ribbon ribbon-core">
+            <use class="ribbon-glow" href="#ribbon-core" />
+            <use class="ribbon-thread" href="#ribbon-core" />
+          </g>
+          <g class="ribbon ribbon-lower">
+            <use class="ribbon-glow" href="#ribbon-lower" />
+            <use class="ribbon-thread" href="#ribbon-lower" />
+          </g>
+          </g>
+        </svg>
+      </div>
+      <header class="page-heading">
+        <a class="back-home" href="/">← 返回主页</a>
+        <h1 id="page-title">项目</h1>
+      </header>
+      <ol class="project-list" aria-label="项目星球"></ol>
+      <p class="empty-message" hidden>暂无展示项目</p>
+      <noscript><p class="empty-message">请启用 JavaScript 以查看项目星球。</p></noscript>
+    </main>
+
+    <dialog class="project-dialog" aria-labelledby="project-title" aria-describedby="project-intro">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="关闭项目介绍" autofocus>×</button>
+      </form>
+      <div class="dialog-header">
+        <div class="dialog-orb" aria-hidden="true">
+          <div class="dialog-planet planet-art"></div>
+        </div>
+        <nav class="project-links" aria-label="项目详情入口" hidden></nav>
+      </div>
+      <p class="project-number"></p>
+      <h2 id="project-title"></h2>
+      <p id="project-intro"></p>
+    </dialog>
+    <dialog class="collapse-screen" aria-label="正在进入项目详情，按 Escape 可取消" tabindex="-1">
+      <canvas class="collapse-canvas" aria-hidden="true"></canvas>
+    </dialog>
+  </body>
+</html>

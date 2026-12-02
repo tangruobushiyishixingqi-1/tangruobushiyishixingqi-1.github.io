@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="个人主页" />
+    <title>个人主页</title>
+    <link rel="stylesheet" href="/first_page/homepage.css?v=pulsing-entry-outlines-1" />
+    <script type="module" src="/first_page/homepage.js?v=disc-play-stop-1"></script>
+  </head>
+  <body>
+    <main class="homepage" id="homepage" aria-label="个人主页">
+      <div class="background" aria-hidden="true">
+        <img class="background-image" alt="" />
+      </div>
+      <div class="piano">
+        <img class="piano-image" alt="" aria-hidden="true" />
+        <svg class="piano-key-map" viewBox="0 0 1000 1000" preserveAspectRatio="none" role="img" aria-label="琴键分区"></svg>
+        <div class="piano-key-labels" aria-hidden="true"></div>
+      </div>
+      <div class="intro">
+        <div class="text-lines">
+          <h1 class="name text-line"></h1>
+          <p class="identity text-line"></p>
+        </div>
+      </div>
+      <section class="personal-note" aria-label="个人随记"></section>
+      <section class="piano-playback" aria-label="背景音乐控制">
+        <span id="piano-playback-status" class="sr-only" role="status">准备播放音乐</span>
+        <button id="piano-playback-toggle" type="button" aria-label="播放音乐" aria-pressed="false" title="播放音乐">
+          <svg class="music-disc" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+            <g class="music-disc-record">
+              <circle cx="32" cy="32" r="28" fill="#23372d" stroke="#fff4d1" stroke-width="1.5" />
+              <g fill="none" stroke="#819184" stroke-width="0.7" opacity="0.65">
+                <circle cx="32" cy="32" r="24" />
+                <circle cx="32" cy="32" r="20.5" />
+                <circle cx="32" cy="32" r="17" />
+                <circle cx="32" cy="32" r="13.5" />
+              </g>
+              <path d="M12 24A22 22 0 0 1 24 12M40 52A22 22 0 0 0 52 40" fill="none" stroke="#dce5d8" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+              <circle cx="32" cy="32" r="9.5" fill="#d4bd83" stroke="#f7e9be" stroke-width="1" />
+              <circle cx="32" cy="32" r="3" fill="#fff8e3" />
+            </g>
+          </svg>
+        </button>
+      </section>
+    </main>
+    <noscript>请启用 JavaScript 以显示主页内容。</noscript>
+  </body>
+</html>
