@@ -59,7 +59,13 @@ function selectArticle(id, scrollToTop = false) {
   const body = document.createElement("div");
   body.className = "article-body";
   for (const line of selected.content.split(/\r?\n/)) {
-    if (!line.trim()) continue;
+    if (!line.trim()) {
+      const blankLine = document.createElement("p");
+      blankLine.className = "article-blank-line";
+      blankLine.setAttribute("aria-hidden", "true");
+      body.append(blankLine);
+      continue;
+    }
     const isChapter = /^(?:Chapter\s+\d+\.|[一二三四五六七八九十]+[．.、].+)$/u.test(line.trim());
     const element = document.createElement(isChapter ? "h3" : "p");
     element.textContent = line;
