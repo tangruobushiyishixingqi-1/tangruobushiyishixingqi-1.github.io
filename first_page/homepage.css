@@ -120,7 +120,7 @@ body {
   stroke: none;
 }
 
-.piano-key-region[data-key-id="white-09"] .piano-key-shape,
+.piano-key-region[data-key-id="white-06"] .piano-key-shape,
 .piano-key-region[data-key-id="white-10"] .piano-key-shape {
   stroke: #fff0b3;
   stroke-width: 2.5;
@@ -134,7 +134,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .piano-key-region[data-key-id="white-09"] .piano-key-shape,
+  .piano-key-region[data-key-id="white-06"] .piano-key-shape,
   .piano-key-region[data-key-id="white-10"] .piano-key-shape {
     animation: none;
     stroke-opacity: 1;
